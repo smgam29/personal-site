@@ -280,7 +280,8 @@ html[data-theme="dark"] .theme-toggle__thumb {
 }
 
 .theme-toggle__label {
-  min-width: 6.5rem;
+  /* Was 6.5rem — left a huge empty strip beside Light/Dark */
+  min-width: 0;
   text-align: left;
 }
 
@@ -1262,19 +1263,47 @@ html[data-theme="light"] .hit-counter__board {
 
 /* —— Responsive —— */
 @media (max-width: 900px) {
+  /* Topbar is flex (not grid) — keep one tidy row: stripes | meta + toggle */
   .topbar {
-    grid-template-columns: 1fr;
-    justify-items: start;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     gap: var(--space-3);
+    row-gap: var(--space-3);
+  }
+
+  .topbar .stripes {
+    width: min(8.5rem, 42vw);
+    height: 1rem;
+    flex: 0 0 auto;
   }
 
   .topbar__end {
-    justify-content: flex-start;
-    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    width: auto;
+    margin-left: auto;
+    flex: 1 1 auto;
   }
 
   .topbar__domain {
-    text-align: left;
+    text-align: right;
+  }
+
+  .theme-toggle {
+    width: max-content;
+    max-width: 100%;
+    flex: 0 0 auto;
+  }
+
+  .theme-toggle__label {
+    min-width: 0;
   }
 
   .cover {
@@ -1316,10 +1345,33 @@ html[data-theme="light"] .hit-counter__board {
   .footer {
     flex-direction: column;
     align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .throwbacks__list {
+    justify-content: flex-start;
+    gap: var(--space-4);
   }
 }
 
 @media (max-width: 480px) {
+  .topbar {
+    padding: var(--space-3);
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .topbar .stripes {
+    width: min(7.25rem, 38vw);
+  }
+
+  .topbar__end {
+    gap: var(--space-2);
+  }
+
+  .topbar__domain {
+    font-size: 0.72rem;
+  }
+
   .brand {
     font-size: var(--text-display);
   }
@@ -1327,5 +1379,48 @@ html[data-theme="light"] .hit-counter__board {
   .cred-list li {
     grid-template-columns: 2.5rem 1fr;
     gap: var(--space-3);
+  }
+
+  .sheet {
+    padding-inline: max(0.75rem, var(--margin-inline));
+  }
+
+  .hero__cap,
+  .footer__mark,
+  .footer__reach {
+    max-width: 100%;
+  }
+}
+
+/* Very narrow phones: stripes + toggle on row 1, domain full-width underneath */
+@media (max-width: 400px) {
+  .topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "stripes toggle"
+      "domain domain";
+    align-items: center;
+    column-gap: var(--space-3);
+    row-gap: var(--space-2);
+  }
+
+  .topbar .stripes {
+    grid-area: stripes;
+    width: min(7.5rem, 46vw);
+  }
+
+  .topbar__end {
+    display: contents;
+  }
+
+  .topbar__domain {
+    grid-area: domain;
+    text-align: left;
+  }
+
+  .theme-toggle {
+    grid-area: toggle;
+    justify-self: end;
   }
 }

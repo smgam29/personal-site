@@ -76,12 +76,9 @@ const syncToggle = () => {
         : "Manual theme · click to switch · double-click for auto";
   }
   if (label) {
+    // Keep the visible control compact — detail lives in title / aria-label.
     label.textContent =
-      pref === "auto"
-        ? `Auto · ${theme === "dark" ? "Dark" : "Light"}`
-        : theme === "dark"
-          ? "Dark"
-          : "Light";
+      pref === "auto" ? "Auto" : theme === "dark" ? "Dark" : "Light";
   }
 };
 
